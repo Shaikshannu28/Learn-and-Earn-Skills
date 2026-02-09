@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn&Earn - Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --light-gray: #e2e8f0;
+            --dark: #212529;
+            --dark-gray: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #e6f0ff 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+        
+        header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: var(--primary);
+            margin-right: 12px;
+            font-size: 26px;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .user-menu span {
+            font-weight: 500;
+            color: var(--secondary);
+            font-size: 15px;
+        }
+        
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(67, 97, 238, 0.2);
+        }
+        
+        .nav-menu {
+            background-color: white;
+            padding: 30px 0;
+            border-right: 1px solid var(--light-gray);
+            height: 100%;
+            position: sticky;
+            top: 0;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 30px;
+            color: var(--dark-gray);
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .nav-item i {
+            margin-right: 12px;
+            width: 22px;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .nav-item:hover {
+            background-color: rgba(67, 97, 238, 0.05);
+            color: var(--primary);
+        }
+        
+        .nav-item.active {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+        }
+        
+        main {
+            padding: 40px;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 22px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            outline: none;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+        }
+        
+        .btn i {
+            margin-right: 10px;
+        }
+        
+        .btn-block {
+            display: flex;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+        
+        input:focus + .slider {
+            box-shadow: 0 0 1px var(--primary);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        .switch-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .switch-label {
+            font-weight: 500;
+            color: var(--secondary);
+        }
+        
+        .switch-description {
+            font-size: 14px;
+            color: var(--dark-gray);
+            margin-top: 5px;
+        }
+        
+        .avatar-upload {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .avatar-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .avatar-upload-btn {
+            flex: 1;
+        }
+        
+        .danger-zone {
+            border: 1px solid #fee2e2;
+            background-color: #fef2f2;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        
+        .danger-zone-title {
+            color: #dc2626;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .danger-zone-title i {
+            margin-right: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            main {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> Learn&Earn
+            </div>
+            <div class="user-menu">
+                <span>Account Settings</span>
+                <div class="user-avatar">
+                    SS
+                </div>
+            </div>
+        </header>
+
+        <div class="nav-menu">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a href="certificates.html" class="nav-item">
+                <i class="fas fa-certificate"></i> Certificates
+            </a>
+            <a href="meetings.html" class="nav-item">
+                <i class="fas fa-video"></i> Meetings
+            </a>
+            <a href="courses.html" class="nav-item">
+                <i class="fas fa-book-open"></i> Courses
+            </a>
+            <a href="contacts.html" class="nav-item">
+                <i class="fas fa-users"></i> Contacts
+            </a>
+            <div class="nav-item active">
+                <i class="fas fa-cog"></i> Settings
+            </div>
+        </div>
+
+        <main>
+            <div class="section">
+                <h3 class="section-title"><i class="fas fa-user-cog"></i> Profile Settings</h3>
+                
+                <div class="form-group">
+                    <div class="avatar-upload">
+                        <div class="avatar-preview">
+                            SS
+                        </div>
+                        <div class="avatar-upload-btn">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-camera"></i> Change Avatar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-control" value="Shaik">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-control" value="Shannu">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" value="shannu@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Bio</label>
+                    <textarea class="form-control" rows="3">Passionate learner and web developer. Currently mastering advanced JavaScript concepts.</textarea>
+                </div>
+                
+                <button class="btn btn-block">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+            
+            <div class="section">
+                <h3 class="section-title"><i class="fas fa-bell"></i> Notification Preferences</h3>
+                
+                <div class="switch-container">
+                    <div>
+                        <div class="switch-label">Course Notifications</div>
+                        <div class="switch-description">Get updates about your enrolled courses</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="switch-container">
+                    <div>
+                        <div class="switch-label">Meeting Reminders</div>
+                        <div class="switch-description">Receive reminders for scheduled meetings</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="switch-container">
+                    <div>
+                        <div class="switch-label">New Features</div>
+                        <div class="switch-description">Be notified about platform updates</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="switch-container" style="border-bottom: none;">
+                    <div>
+                        <div class="switch-label">Marketing Emails</div>
+                        <div class="switch-description">Receive promotional offers and newsletters</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3 class="section-title"><i class="fas fa-lock"></i> Security</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Current Password</label>
+                    <input type="password" class="form-control" placeholder="Enter current password">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">New Password</label>
+                    <input type="password" class="form-control" placeholder="Enter new password">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Confirm New Password</label>
+                    <input type="password" class="form-control" placeholder="Confirm new password">
+                </div>
+                
+                <button class="btn btn-block">
+                    <i class="fas fa-key"></i> Update Password
+                </button>
+                
+                <div class="danger-zone">
+                    <h4 class="danger-zone-title">
+                        <i class="fas fa-exclamation-triangle"></i> Danger Zone
+                    </h4>
+                    <p style="margin-bottom: 15px; color: var(--dark-gray);">These actions are irreversible. Proceed with caution.</p>
+                    <button class="btn btn-outline" style="border-color: #dc2626; color: #dc2626;">
+                        <i class="fas fa-sign-out-alt"></i> Logout All Devices
+                    </button>
+                    <button class="btn btn-outline" style="border-color: #dc2626; color: #dc2626; margin-top: 10px;">
+                        <i class="fas fa-trash-alt"></i> Delete Account
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
